@@ -10,10 +10,11 @@
 
 ## Body
 
-| Key         | Type   | Description        |
-|-------------|--------|--------------------|
-| title       | String | 제목 <br> required   |
-| description | String | 이메일 <br> required  |
+| Key         | Type               | Description       |
+|-------------|--------------------|-------------------|
+| status      | String(TodoStatus) | 상태                |
+| title       | String             | 제목 <br> required  |
+| description | String             | 이메일 <br> required |
 
 # Response
 
