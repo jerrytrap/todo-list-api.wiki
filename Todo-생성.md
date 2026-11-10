@@ -12,9 +12,9 @@
 
 | Key         | Type               | Description       |
 |-------------|--------------------|-------------------|
-| status      | String(TodoStatus) | 상태                |
+| status      | String(TodoStatus) | 상태 <br> required  |
 | title       | String             | 제목 <br> required  |
-| description | String             | 이메일 <br> required |
+| description | String             | 내용 <br> required |
 
 # Response
 
