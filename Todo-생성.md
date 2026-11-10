@@ -1,5 +1,5 @@
 # Path
-` POST : api/v1/todos`
+` GET : api/v1/todos`
 # Request
 
 ## Header
@@ -8,23 +8,50 @@
 |---------------|---------------------------|--------------|
 | Authorization | accessToken={accessToken} | Access Token |
 
-## Body
+## Query Parameters
 
-| Key         | Type               | Description       |
-|-------------|--------------------|-------------------|
-| status      | String(TodoStatus) | 상태 <br> required  |
-| title       | String             | 제목 <br> required  |
-| description | String             | 내용 <br> required |
+| Key    | Type                  | Description                                  |
+|--------|-----------------------|----------------------------------------------|
+| page   | Integer               | 페이지 번호 <br> default: 1                       |
+| limit  | Integer               | 페이지당 항목 수 <br> default: 10                   |
+| status | String(TodoStatus)    | 할 일 상태 <br> default: null (전체 상태 조회)         |
+| sort   | String(TodoSort)      | 정렬 기준 <br> default: CREATED                  |
+| order  | String(SortDirection) | 정렬 방향 <br> default: 생성 일시의 경우 내림차순, 제목은 오름차순 |
+
+### TodoStatus
+| Value       | 설명     |
+|-------------|--------|
+| READY       | 대기     |
+| IN_PROGRESS | 진행 중   |
+| DONE        | 완료     |
+
+### TodoSort
+| Value   | 설명    |
+|---------|-------|
+| CREATED | 생성 일시 |
+| TITLE   | 제목    |
+
+### SortDirection
+| Value | 설명   |
+|-------|------|
+| ASC   | 오름차순 |
+| DESC  | 내림차순 |
 
 # Response
 
-## Body
+| Key     | Type                 | Description |
+|---------|----------------------|-------------|
+| status  | String               | HTTP 상태 코드  |
+| message | String               | 응답 메시지      |
+| data    | Object(PageResponse) | 응답 데이터      |
 
-| Key     | Type         | Description |
-|---------|--------------|-------------|
-| status  | String       | HTTP 상태 코드  |
-| message | String       | 응답 메시지      |
-| data    | Object(Todo) | 응답 데이터      |
+### PageResponse
+| Key    | Type        | Description |
+|--------|-------------|-------------|
+| result | Array(Todo) | Todo 목록     |
+| page   | Integer     | 현재 페이지 번호   |
+| limit  | Integer     | 페이지당 항목 수   |
+| total  | Integer     | 전체 페이지 수    |
 
 ### Todo
 
@@ -45,22 +72,41 @@
 
 # Example
 
-## HTTP 201
-
-성공
-
+## HTTP 200
 ```json
 {
-  "status": 201,
-  "message": "Success",
-  "data": {
-    "id": 26,
-    "status": "READY",
-    "title": "운동하기",
-    "description": "저녁 7시 운동장",
-    "createdAt": "2026-11-10T13:42:31.545332464"
-  }
+    "status": 200,
+    "message": "Success",
+    "data": {
+        "result": [
+            {
+                "id": 26,
+                "status": "IN_PROGRESS",
+                "title": "운동하기",
+                "description": "저녁 7시 운동장",
+                "createdAt": "2026-11-10T13:42:31.545332"
+            },
+            {
+                "id": 15,
+                "status": "DONE",
+                "title": "장보기",
+                "description": "양파, 마늘",
+                "createdAt": "2026-10-28T17:47:42.703642"
+            },
+            {
+                "id": 9,
+                "status": "READY",
+                "title": "코딩하기",
+                "description": "Hello World 출력",
+                "createdAt": "2026-10-20T07:41:51.151454"
+            }
+        ],
+        "page": 1,
+        "limit": 10,
+        "total": 3
+    }
 }
+
 ```
 
 ## HTTP 401
@@ -82,17 +128,5 @@ Access Token 만료
   "status": 401,
   "code": "ACCESS_TOKEN_EXPIRED",
   "message": "Access token expired"
-}
-```
-
-## HTTP 404
-
-존재하지 않는 사용자
-
-```json
-{
-  "status": 404,
-  "code": "MEMBER_NOT_FOUND",
-  "message": "Member not found"
 }
 ```
